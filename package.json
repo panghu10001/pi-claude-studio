@@ -1,14 +1,14 @@
 {
   "name": "pi-claude-studio-theme",
-  "version": "1.4.11",
+  "version": "1.4.12",
   "private": true,
   "description": "Claude-inspired global theme, reading workspace, pixel companion and local session tools for PI-Desktop",
   "type": "commonjs",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/smoke.mjs && node scripts/palette-test.mjs && node scripts/prefs-test.mjs",
+    "test": "node scripts/assets-test.mjs && node scripts/smoke.mjs && node scripts/palette-test.mjs && node scripts/prefs-test.mjs",
     "stage": "node scripts/build.mjs && node scripts/stage.mjs"
   },
   "engines": { "node": ">=20" },
-  "license": "MIT"
+  "license": "SEE LICENSE IN LICENSE"
 }

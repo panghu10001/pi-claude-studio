@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "local.claude-studio",
   "name": "Claude Studio · 主题与桌宠",
-  "version": "1.4.11",
-  "description": "受 Claude 启发的非官方明暗主题，提供阅读工作台、原创小蟹桌宠、会话导航与用量统计。",
+  "version": "1.4.12",
+  "description": "非官方 Claude 风格明暗主题，含 Clawd 像素小蟹、Anthropic 字体、阅读工作台与会话统计。第三方素材说明见 NOTICE.md。",
   "author": "Claude Studio Contributors",
-  "license": "MIT",
+  "license": "MIT (code only) / see NOTICE.md for assets",
   "main": "main.js",
   "renderer": "renderer/studio.mjs",
   "rendererCallMethods": [
@@ -49,7 +49,7 @@
   "i18n": {
     "en": {
       "name": "Claude Studio",
-      "description": "Claude-inspired global theme, reading workspace, pixel companion and local session tools."
+      "description": "Unofficial PI-Desktop theme with Clawd, Anthropic fonts and a reading workspace. See NOTICE.md for third-party assets."
     }
   },
   "rendererActions": [

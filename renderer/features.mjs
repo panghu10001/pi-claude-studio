@@ -3,7 +3,7 @@ import { mountWorkspace } from './workspace.mjs';
 import { pane, visible, rows, text, messageBody, isUserRow, domSessionId } from './dom.mjs';
 import { trackSession } from './session.mjs';
 import {mountCustomize} from './customize.mjs';
-import {ANIMATIONS, createCrabPlayer} from './crab-preview.mjs';
+import {ANIMATIONS, AUTO_ANIMATION, createClawdPlayer} from './clawd.mjs';
 const KEY = 'local.claude-studio.extras.v1';
 const DB_NAME = 'local.claude-studio.stickers';
 const MAX_FILE = 10 * 1024 * 1024;
@@ -123,16 +123,16 @@ export function mountFeatures({pi, shadow, container, notify=()=>{}, readPrefs, 
   const contextUI=mountContextCard({shadow,pi});
   resources.push(()=>contextUI.dispose());
 
-  const builtinSection=section('潮汐小蟹 · 手动预览');
-  const legacyPreview=el('div',{class:'csx-legacy-preview','aria-label':'小蟹动画预览'});builtinSection.append(legacyPreview);
+  const builtinSection=section('旧动画库 · 手动预览');
+  const legacyPreview=el('div',{class:'csx-legacy-preview','aria-label':'旧动画预览'});builtinSection.append(legacyPreview);
   legacyPreview.style.cssText='position:relative;width:140px;height:100px';
-  const builtinPlayer=createCrabPlayer(shadow,legacyPreview);
+  const builtinPlayer=createClawdPlayer(shadow,legacyPreview);
   resources.push(()=>builtinPlayer.dispose());
-  const builtinSelect=el('select',{'aria-label':'小蟹动作'});
+  const builtinSelect=el('select',{'aria-label':'内置 Clawd 动作'});
   for(const [name,label] of Object.entries(ANIMATIONS))builtinSelect.append(el('option',{value:name,text:label}));
-  builtinSelect.value=prefs.builtin==='auto'?'idle':prefs.builtin;
+  builtinSelect.value=prefs.builtin==='auto'?'LookingAround':prefs.builtin;
   builtinSelect.addEventListener('change',()=>{prefs.builtin=builtinSelect.value;selected=null;playVersion++;clearMedia();save();builtinPlayer.play(prefs.builtin);},{signal});
-  builtinSection.append(builtinSelect,button('预览动作',()=>builtinPlayer.play(builtinSelect.value)),hint('这里可以预览动作。输入栏旁的小蟹会跟随会话状态变化。'));
+  builtinSection.append(builtinSelect,button('预览动作',()=>builtinPlayer.play(builtinSelect.value)),hint('保留已有动画供手动预览；输入栏小蟹使用原版 DSH 调度。'));
   builtinSection.parentElement.addEventListener('toggle',()=>builtinPlayer.sync(),{signal});
   document.addEventListener('visibilitychange',()=>builtinPlayer.sync(),{signal});
   const copy=async value=>{try{await navigator.clipboard.writeText(value);notify('已复制到剪贴板');}catch{notify('剪贴板未获授权，请使用 PI 的原生复制按钮。');}};
@@ -263,7 +263,7 @@ export function mountFeatures({pi, shadow, container, notify=()=>{}, readPrefs, 
   volume.addEventListener('input',()=>{prefs.volume=Number(volume.value)/100;save();},{signal});
   sounds.append(el('label',{class:'row'},[soundCheck,document.createTextNode('当前会话结束时播放提示音')]),volume,button('试听',chime),hint('浏览器声音需要一次点击授权。切换会话不会误报完成。'));
 
-  const stickers=section('本地动画库 · 批量导入');
+  const stickers=section('Clawdee 动画库 · 批量导入');
   const files=el('input',{type:'file',multiple:'',accept:ACCEPT,'aria-label':'批量导入桌宠动画'});
   const folder=el('input',{type:'file',multiple:'',webkitdirectory:'',accept:ACCEPT,'aria-label':'导入动画文件夹'});
   const stickerStatus=el('small',{text:'支持 GIF / WebP / PNG / APNG / WebM / TGS / Lottie JSON。'}), gallery=el('div',{class:'sticker-grid'}),mapping=el('div',{class:'mapping'});
@@ -352,7 +352,7 @@ export function mountFeatures({pi, shadow, container, notify=()=>{}, readPrefs, 
   }
   files.addEventListener('change',()=>void importFiles([...files.files]),{signal});folder.addEventListener('change',()=>void importFiles([...folder.files]),{signal});
   random.addEventListener('change',()=>{prefs.random=random.checked;save();},{signal});
-  stickers.append(hint('请只导入来源可信的动画。支持选择整个文件夹，ZIP 请先解压。'),files,folder,stickerStatus,
+  stickers.append(hint('可以批量导入 Clawdee 或其他小蟹动画文件；支持选择整个文件夹。ZIP 请先解压。'),files,folder,stickerStatus,
     el('div',{class:'row'},[button('恢复默认桌宠',()=>{selected=null;clearMedia();}),button('随机一个动作',()=>items.length?void play(items[Math.floor(Math.random()*items.length)]):notify('请先导入动画'))]),
     gallery,
     button('清空动画库',async()=>{if(!window.confirm('清空所有已导入的桌宠动画？'))return;selected=null;clearMedia();prefs.mapping={};save();if(db)await store(db,'readwrite',s=>s.clear());await reloadGallery();}),

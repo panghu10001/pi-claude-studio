@@ -1,6 +1,8 @@
 # Claude Studio · PI-Desktop 社区主题
 
-米白与深墨两套纯色背景，搭配分层的思考与工具文字、可调阅读宽度，以及原创桌宠「潮汐」。这是独立社区项目，与 Anthropic 和 PI-Desktop 官方无隶属关系。
+米白与深墨两套纯色背景，搭配分层的思考与工具文字、可调阅读宽度和 Clawd 像素小蟹。1.4.12 沿用个人版的星芒标志、桌宠图集、动作预览库和六份离线字体。
+
+> **非官方项目与素材声明**　Claude Studio 由社区独立开发，与 Anthropic 及 PI-Desktop 官方无隶属关系，未获其背书。项目代码采用 MIT。仓库和安装包内的 Claude 标志、Clawd 角色及相关动画、Anthropic 字体不在本项目 MIT 授权范围内。维护者尚未核实这些素材的再分发授权。请在使用或再分发前阅读 [素材来源与权利声明](NOTICE.md)。
 
 ![浅色聊天界面](docs/light.png)
 
@@ -12,7 +14,7 @@
 2. 在外观设置选择 Claude Jelly 浅色或深色。点击输入栏旁的小蟹打开工作台，也可以用 Tab 聚焦后按 Enter 或空格。按 Esc 关闭。
 3. 在工作台调整行距、字体与阅读宽度。小蟹停在任务栏或审批栏的右上方，随展开和折叠移动。没有这些栏位时，它停在输入框右上方。将鼠标停在小蟹上可查看已有会话费用。换算只作估计，具体账单请以服务商为准。
 
-公开版使用 Inter 与系统字体、原创小蟹和图标。插件 ID 为 `local.claude-studio`，与早期个人版共用同一标识，安装会替换已有版本。建议先导出偏好设置。
+Anthropic Sans 用于界面，Serif 用于阅读，Mono 用于代码。中文由系统字体回退。插件 ID 仍为 `local.claude-studio`，安装会更新同一 ID 的旧版本。插件在手动安装后生效。
 
 ## 权限和数据
 
@@ -37,8 +39,8 @@ node scripts/stage.mjs
 
 在 PI-Desktop 中对 `dist/claude-studio` 依次运行 PluginCheck 和 PluginPack。运行目录由清单、主入口、主题、字体许可及渲染模块组成。源码中的 `manifest.json` 和 `themes/` 由构建脚本生成。
 
-浏览器测试可选。设置 `PLAYWRIGHT_MODULE` 指向本机 playwright-core 的 `index.mjs`，`BROWSER_EXE` 指向 Chromium 浏览器，`PI_SCRATCH_DIR` 指向可写的临时目录。`node scripts/browser-test.mjs` 使用模拟界面。桌宠布局测试 `node scripts/mascot-dom-test.mjs` 另需 `PI_HOST_CSS` 指向本机 PI 渲染样式表。截图使用示例消息。插件随宿主界面更新可能需要适配。
+浏览器测试可选。设置 `PLAYWRIGHT_MODULE` 指向本机 playwright-core 的 `index.mjs`，`BROWSER_EXE` 指向 Chromium 浏览器，`PI_SCRATCH_DIR` 指向可写的临时目录。完成上面的构建后，运行 `node scripts/browser-test.mjs --local-fonts` 检查打包目录内的字体和交互。桌宠布局测试 `node scripts/mascot-dom-test.mjs` 另需 `PI_HOST_CSS` 指向本机 PI 渲染样式表。截图使用示例消息。
 
 ## 许可
 
-项目代码采用 MIT。字体及上游依赖遵循各自的许可，详见 [LICENSE](LICENSE) 和 [NOTICE.md](NOTICE.md)。
+项目代码采用 [MIT](LICENSE)。[NOTICE.md](NOTICE.md) 列出第三方素材的来源、适用许可和未核实的授权事项。安装包根目录也附有这两份文件。

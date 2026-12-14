@@ -23,6 +23,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Font software: SIL Open Font License, see assets/fonts/OFL.txt.
-This is an unofficial local theme, not affiliated with Anthropic or Telegram.
-User-imported sticker artwork retains its original ownership and licence.
+Scope of this license
+
+The MIT license above covers the project code. It excludes the Claude mark,
+Clawd character artwork, sprite sheets and animation data, and the embedded
+Anthropic Sans, Serif and Mono fonts. Redistribution permission for those
+assets has not been verified. See NOTICE.md for sources and exclusions.
+Inter Variable and Noto Serif Variable are distributed under the SIL Open
+Font License in assets/fonts/OFL.txt.
+Third-party dependencies and user-imported media retain their own licenses.

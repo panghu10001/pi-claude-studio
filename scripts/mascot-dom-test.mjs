@@ -87,9 +87,9 @@ try{
  await above('#actual');
  await page.setViewportSize({width:1280,height:900});
  const assets=await page.evaluate(async()=>{const result=[];for(const [key,s]of Object.entries(sheets)){for(const kind of ['body','ink']){const image=new Image();image.src=s[kind];await image.decode();if(image.naturalWidth!==s.box[2]*8||image.naturalHeight!==s.box[3]*Math.ceil(s.frames/8))throw Error(key+' '+kind+' sheet size');result.push(key+':'+kind)}}return result});
- check(Object.keys(await page.evaluate(()=>sheets)).length===19&&assets.length===38,'all 19 community sprite sheets and masks decode with exact sheet geometry');
+ check(Object.keys(await page.evaluate(()=>sheets)).length===19&&assets.length===38,'all 19 Clawd sprite bodies and masks decode with exact sheet geometry');
  await page.evaluate(()=>{prefs.motion='reduced';mascot.sync()});
- check(await page.locator('.cs-dsh-mascot-strip').evaluate(n=>n.getAnimations().length===0&&getComputedStyle(n).backgroundImage.startsWith('url("data:image/svg+xml;base64,')),'reduced motion paints the original community SVG without animation');
+ check(await page.locator('.cs-dsh-mascot-strip').evaluate(n=>n.getAnimations().length===0&&getComputedStyle(n).backgroundImage.startsWith('url("data:image/png;base64,')),'reduced motion paints embedded PNG without animation');
  const crop=await page.locator('.cs-dsh-mascot').boundingBox();const withPet=await page.screenshot({clip:crop,path:path.join(scratch,'mascot-host-light.png')});
  await page.locator('.cs-dsh-mascot').evaluate(n=>n.style.visibility='hidden');const withoutPet=await page.screenshot({clip:crop});
  const painted=await page.evaluate(async({a,b})=>{const decode=async(src)=>{const image=new Image();image.src='data:image/png;base64,'+src;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);return ctx.getImageData(0,0,image.width,image.height).data};const x=await decode(a),y=await decode(b);let changed=0;for(let i=0;i<x.length;i+=4)if(Math.abs(x[i]-y[i])+Math.abs(x[i+1]-y[i+1])+Math.abs(x[i+2]-y[i+2])>20)changed++;return changed},{a:withPet.toString('base64'),b:withoutPet.toString('base64')});
