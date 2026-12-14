@@ -1,0 +1,20 @@
+{
+  "upstream": "dsh-claude-style",
+  "copyright": "Copyright (c) 2026 Nwflower",
+  "license": "MIT",
+  "sourceRoot": "packages/contracts/src/",
+  "transformation": "node:module stripTypeScriptTypes(mode=strip), local ESM specifiers; prices/services retain only required real constants",
+  "sha256": {
+    "prefs.ts": "4203a80270a6056f3a3d38094e80f0cf350ab147b96c74cc3ccec173c6177d44",
+    "appearance-overlays.ts": "a0379c914ee2a841b11d74221c72e37976df06f58a5eb1f75d85a0d152188c9c",
+    "records.ts": "1afdbff92db6dad74e8deda5a4e437567982543e24b012c8eaedb01a4e80773e",
+    "palette-schemes.ts": "2db394bdfb7003c812d0678c9a37e71aff3471fc474c7b2d44c25ba90f520f9a",
+    "branding-presets.ts": "1e222bf91f2b8295ec0f192a26d0ba0c21229c0ff0fb73fc0463093e2f5e1cc3",
+    "context-ramp.ts": "3fd450789ec901d5eb20229ad3befe4a208c2db945a5f5de11027d523bfdb996",
+    "sound.ts": "5632188254a9e8495eae3f974689b5712d0ef726f75f19ddfc7652d1961e9279",
+    "typeface.ts": "70d6fb299911c9363a9f2faf47346715d46f1fec0e258fab3a74efbd57bd4251",
+    "package.ts": "17b21286c49ccd997fea9d0b4ca499ce02b1f3003f3cdafe650552fca73f8375",
+    "prices.ts": "65772b077cba07cc8ba9b7ee2dc0d85131e30271da53b83bac1b6a09bf1301fa",
+    "services.ts": "a9a0e1721201e890b71b1978bc75d6d52f948fbfa7033846d536eda8cee49dfd"
+  }
+}

@@ -1,0 +1,14 @@
+dist/
+Temp/
+node_modules/
+*.piplug
+*.submission.json
+.env*
+.npmrc
+*.pem
+*.key
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

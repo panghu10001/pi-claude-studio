@@ -1,0 +1,348 @@
+/* One light source, three radii of curvature. Paint behind the content, never
+   over it: no overlays on drag handles, rich text, the caret or native menus. */
+@media (forced-colors: none) {
+  :root[data-plugin-theme^="plugin:local.claude-studio:"][data-theme] {
+    --gel-control-radius: 10px;
+    --gel-card-radius: 15px;
+    --gel-bubble-radius: 22px;
+    --gel-rebound: 440ms linear(0, .48 10%, .94 22%, 1.19 34%, 1.14 43%, .967 64%, 1.009 83%, 1);
+    --gel-pool: color-mix(in srgb, var(--gel-honey) 24%, transparent);
+    --gel-cushion: radial-gradient(ellipse 48% 17px at 70% calc(100% - 4px), var(--gel-light), transparent),
+      radial-gradient(ellipse 85% 32px at 58% 100%, var(--gel-pool), transparent),
+      radial-gradient(ellipse 48% 28px at 18% 0, var(--gel-spark), transparent),
+      linear-gradient(155deg, var(--gel-frost), transparent 52%, var(--gel-mist));
+    --gel-spring: 300ms cubic-bezier(.2,1.32,.36,1);
+    --gel-press: inset 0 2px 5px var(--gel-depth), inset 0 -1px 2px var(--gel-light), 0 1px var(--gel-light);
+    --gel-spark: #fffefaed;
+    --gel-light: #ffffffe0;
+    --gel-frost: #ffffff63;
+    --gel-shade: color-mix(in srgb, var(--cs-action) 20%, #624832);
+    --gel-honey: color-mix(in srgb, var(--cs-jelly) 36%, #eac488);
+    --gel-depth: color-mix(in srgb, var(--gel-shade) 19%, transparent);
+    --gel-faint: color-mix(in srgb, var(--gel-shade) 7%, transparent);
+    --gel-edge: color-mix(in srgb, var(--gel-shade) 16%, transparent);
+    --gel-mist: color-mix(in srgb, var(--cs-jelly) 13%, transparent);
+    --gel-strong: color-mix(in srgb, var(--cs-jelly) 18%, var(--cs-raised));
+    &[data-theme="dark"] {
+      --gel-spark: #fff4de45;
+      --gel-light: #ffedd526;
+      --gel-frost: #fff2dd11;
+      --gel-honey: color-mix(in srgb, var(--cs-jelly) 47%, #83451d);
+      --gel-depth: #0d080664;
+      --gel-faint: #100b0830;
+      --gel-edge: #fff1de1a;
+      --gel-mist: color-mix(in srgb, var(--cs-jelly) 9%, transparent);
+      --gel-strong: color-mix(in srgb, var(--cs-jelly) 13%, var(--cs-raised));
+    }
+    --gel-halo: color-mix(in srgb, var(--gel-honey) 9%, transparent);
+    --gel-opal: color-mix(in srgb, var(--cs-action) 4%, transparent);
+    --gel-quiet: inset 0 1px var(--gel-frost), inset 0 -1px var(--gel-faint);
+    --gel-wash: linear-gradient(115deg, var(--gel-frost), transparent 62%), var(--gel-opal);
+    --gel-base: color-mix(in srgb, var(--cs-raised) 87%, var(--gel-mist));
+    --gel-solid: color-mix(in srgb, var(--cs-jelly) 76%, var(--cs-action));
+    --gel-glass: color-mix(in srgb, var(--cs-raised) 72%, transparent);
+    --gel-rim: inset 0 1px 1px var(--gel-spark), inset 1px 0 2px var(--gel-light),
+      inset -1px -1px 2px var(--gel-depth), inset 0 -4px 7px var(--gel-faint), 0 0 0 1px var(--gel-edge);
+    --gel-cast: 0 2px 3px var(--gel-faint), 0 6px 12px -7px var(--gel-depth);
+    --gel-float: 0 2px 4px var(--gel-faint), 0 12px 26px -12px var(--gel-depth), 0 24px 40px -25px var(--gel-mist);
+    --gel-rounded: inset 0 2px 2px var(--gel-spark), inset 2px 0 4px var(--gel-frost),
+      inset -2px -2px 3px var(--gel-depth), inset 0 -7px 13px var(--gel-faint), 0 0 0 1px var(--gel-edge), var(--gel-float);
+
+    /* Key light from the upper left, with a softer return along the lower edge.
+       Keep the sheet highlight short even on wide panels. */
+    --gel-lens:
+      radial-gradient(ellipse 15% 8% at 26% 10%, var(--gel-spark), transparent),
+      radial-gradient(ellipse 78% 59% at 27% -13%, var(--gel-light), transparent 97%),
+      radial-gradient(ellipse 58% 20% at 66% 98%, var(--gel-light), transparent),
+      linear-gradient(163deg, var(--gel-frost), transparent 53%, var(--gel-opal));
+    --gel-sheet:
+      radial-gradient(ellipse 68px 3px at 17% 3px, var(--gel-spark), transparent),
+      radial-gradient(ellipse 52% 40px at 22% -14px, var(--gel-light), transparent),
+      radial-gradient(ellipse 42% 13px at 81% calc(100% - 2px), var(--gel-mist), transparent),
+      radial-gradient(ellipse 32% 5px at 68% calc(100% - 3px), var(--gel-light), transparent),
+      linear-gradient(115deg, var(--gel-frost), transparent 38%, transparent 78%, var(--gel-halo));
+    --gel-capsule:
+      radial-gradient(ellipse 13% 7% at 26% 12%, #fff9ead9, transparent),
+      radial-gradient(ellipse 67% 46% at 35% -6%, #fff9e9a1, transparent),
+      radial-gradient(ellipse 49% 17% at 63% 98%, #ffe4ad9c, transparent),
+      linear-gradient(158deg, #fff7e92b, transparent 46%, #75391e16 82%, #ffdc9545);
+    --gel-plump: inset 0 1px 1px #fff9eede, inset 2px 0 3px #ffffff48, inset -1px -2px 3px #75391b42,
+      inset 0 -4px 7px #a958261c, 0 0 0 1px var(--gel-edge), 0 2px 3px var(--gel-faint), 0 7px 14px -6px var(--gel-mist);
+    --gel-rail:
+      radial-gradient(ellipse 110% 38% at 4% -10%, var(--gel-mist), transparent),
+      radial-gradient(ellipse 76% 36% at 110% 96%, var(--gel-halo), transparent),
+      linear-gradient(105deg, var(--gel-frost), transparent 65%);
+    --gel-well: radial-gradient(ellipse 63% 8px at 56% 100%, var(--gel-light), transparent),
+      linear-gradient(176deg, var(--gel-faint), transparent 48%, var(--gel-frost));
+    --gel-inset: inset 0 2px 4px var(--gel-depth), inset 0 -1px 1px var(--gel-light), 0 1px var(--gel-frost);
+    --gel-pearl: radial-gradient(ellipse 24% 13% at 31% 19%, white, transparent),
+      radial-gradient(circle at 35% 28%, #fffefa 22%, #f4e8db 74%, #fffbf2);
+    --gel-pearl-shadow: inset 0 1px 1px #fff, inset -1px -1px 2px #683c2233, 0 1px 3px #2a160936;
+    --ds-raised-shadow: var(--gel-rim), var(--gel-cast);
+    --ds-bg-sidebar-image: var(--gel-rail);
+    --ds-sidebar-glass-tint: var(--gel-base);
+    --ds-sidebar-glass-sheen-top: var(--gel-light);
+    --ds-sidebar-glass-sheen-bottom: var(--gel-mist);
+    --ds-composer-radius: 22px;
+    --ds-composer-radius-lg: 22px;
+    --ds-shadow-composer: var(--gel-rounded);
+    --ds-shadow-model-menu: var(--gel-rim), var(--gel-float);
+    --ds-shadow-dialog: var(--gel-rim), var(--cs-shadow-dialog);
+
+    /* A continuous coloured bath with refracted light at the window edges. */
+    & :is(.app-shell, .main-pane, .settings-shell, .settings-shell-full, .plugins-page, .route-page, .route-surface) {
+      background:
+        radial-gradient(ellipse 49% 54% at -15% -8%, var(--gel-mist), transparent),
+        radial-gradient(ellipse 38% 55% at 108% 12%, var(--gel-halo), transparent),
+        radial-gradient(ellipse 66% 47% at 96% 114%, var(--gel-opal), transparent),
+        radial-gradient(ellipse 46% 36% at 2% 109%, var(--gel-halo), transparent), var(--cs-canvas);
+    }
+    & :is(.home-main-content, .sidebar-surface .sidebar-header, .work-panel-content, .settings-content) { background: transparent; }
+    /* Keep linework outside the reading column, between the title and dock. */
+    & .chat-surface {
+      --cs-print-ink: color-mix(in srgb, var(--cs-brand) 78%, #ad6640);
+      --cs-print-gap: calc(50% - var(--cs-chat-width) / 2);
+      --cs-print-width: clamp(0px, min(var(--cs-print-gap), 5 * (var(--cs-print-gap) - 40px)), 320px);
+      background:
+        radial-gradient(ellipse 46% 55% at -8% 45%, color-mix(in srgb, var(--cs-jelly) 22%, transparent), transparent),
+        radial-gradient(ellipse 40% 49% at 103% 61%, color-mix(in srgb, var(--gel-honey) 19%, transparent), transparent),
+        radial-gradient(ellipse 63% 31% at 49% 107%, var(--gel-halo), transparent),
+        radial-gradient(ellipse 54% 39% at 44% -12%, var(--gel-frost), transparent);
+      & > :is(.session-panes, .home-main-content) { background-image: var(--cs-paper); }
+      &::before, &::after {
+        content: ''; position: absolute; pointer-events: none;
+        inset-block: calc(var(--ds-toolbar-height, 48px) + 12px) calc(var(--composer-dock-height, 168px) + 12px);
+        width: var(--cs-print-width);
+        background: var(--cs-print-ink);
+        opacity: .38;
+        mask: var(--cs-ribbon) left 43% / contain no-repeat;
+        left: 0;
+      }
+      &::after { left: auto; right: 0; mask: var(--cs-sun) right 62% / contain no-repeat; }
+      &:has(.home-main-content)::before, &:has(.home-main-content)::after { bottom: 48px; }
+    }
+    &[data-theme="dark"] .chat-surface {
+      --cs-print-ink: color-mix(in srgb, var(--cs-jelly) 80%, #f4c6a5);
+      &::before, &::after { opacity: .29; }
+    }
+    @media (prefers-contrast: more), (max-height: 480px) {
+      & .chat-surface::before, & .chat-surface::after { content: none; }
+    }
+    @media (prefers-contrast: more) {
+      & .chat-surface, & .chat-surface > :is(.session-panes, .home-main-content) { background-image: none; }
+    }
+    & :is(.sidebar-surface, .sidebar-rail, .settings-nav, .work-panel, .context-panel, .review-panel) {
+      background: var(--gel-rail), color-mix(in srgb, var(--cs-sidebar) 84%, transparent);
+      border-color: var(--gel-edge);
+      box-shadow: inset -1px 0 var(--gel-frost);
+    }
+    & :is(.main-titlebar, .conversation-topbar, .work-panel-header, .review-panel-header, .context-panel-header, .settings-header, .chat-header, .workspace-header, .window-chrome-row, .top-bar, .topbar, .app-header) {
+      background: var(--cs-canvas);
+      box-shadow: inset 0 -1px var(--cs-line-soft);
+    }
+    & :is(.conversation-topbar .ct-actions, .review-toolbar, .review-round-toolbar, .subagent-composer-toolbar) {
+      background: var(--gel-wash); border-radius: var(--gel-control-radius); box-shadow: none;
+    }
+    & :is(.sidebar-primary-item, .footer-settings, .settings-nav-item, .sidebar-session-group-header, .thread-item, .work-panel-tab, .dock-tab, .plugins-segment-btn, .agent-capability-segment-btn, .review-tab) { border-radius: var(--gel-control-radius); }
+    & :is(.sidebar-primary-item, .footer-settings, .work-panel-tab, .plugins-segment-btn, .agent-capability-segment-btn, .review-tab, .dock-tab,
+      .thread-item, .settings-nav-item, .sidebar-session-group-header):hover {
+      background: var(--cs-hover);
+    }
+    & :is(.thread-item, .sidebar-primary-item, .footer-settings, .settings-nav-item, .work-panel-tab, .dock-tab, .plugins-segment-btn, .agent-capability-segment-btn, .review-tab):is(.active, .selected, [aria-current="page"], [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--gel-wash);
+      background-color: var(--cs-selected);
+      box-shadow: var(--gel-quiet);
+      color: var(--cs-ink);
+    }
+    & .thread-item:is(.active, .selected) :is(.thread-item-meta, .thread-item-last-reply) { color: var(--cs-secondary); }
+    /* Segment tracks are pills. Keep the nested highlight inside either end. */
+    & :is(.settings-segment, .plugins-segment) > :is(.settings-segment-item, .plugins-segment-btn, .agent-capability-segment-btn) {
+      border-radius: inherit;
+      &:focus-visible { outline: 2px solid var(--cs-action); outline-offset: -2px; }
+    }
+
+    /* Let assistant prose and nested native disclosures flow on the warm canvas. */
+    & .message-row.user .message-bubble:not(:has(.message-edit)) {
+      background: var(--gel-cushion), color-mix(in srgb, var(--gel-strong) 80%, var(--cs-bubble));
+      border-color: transparent;
+      border-radius: var(--gel-bubble-radius) var(--gel-bubble-radius) 13px var(--gel-bubble-radius);
+      box-shadow: inset 1px 2px 3px var(--gel-spark), inset -1px -4px 8px var(--gel-faint), var(--gel-cast);
+    }
+    & :is(.prose-chat .table-wrap, .session-context-card, .panel-card, .page-card, .permission-card, .asktool-card,
+      .turn-outcome-card, .turn-changes-card, .todo-dock, .dock, .mode-run-bar, .plan-approval-bar, .directory-reference-card,
+      .subagent-topology-node, .subagent-topology-root, .settings-panel, .settings-remote-host-card,
+      .plugins-panel, .plugins-card, .modes-settings-editor, .mcpm-card, .sklm-card, .provider-model-card, .project-memory-card,
+      .model-default-panel, .ext-transport-card, .plugin-launcher-tile, .service-chooser-tile) {
+      background: var(--gel-sheet), var(--gel-glass);
+      border-color: var(--gel-edge);
+      border-radius: var(--gel-card-radius);
+      box-shadow: var(--gel-quiet);
+    }
+    & :is(.code-block-head, .dock-header, .prose-chat th, .composer-queued-prompt, .turn-usage-capsule,
+      .message-meta-chip, .tool-chip, .chat-file-chip, .composer-chip, .chat-command-chip, .plugins-perm-chip, .plugins-cap-chip,
+      .plugins-service-chip, .provider-thinking-chip, .provider-service-chip, .scope-chip, .mcpm-chip, .sklm-chip) {
+      background: var(--gel-wash);
+      border-color: var(--cs-line-soft);
+      box-shadow: none;
+    }
+    & .code-block { background: var(--cs-code); border-color: var(--cs-line-soft); }
+    & .tool-row { background: transparent; border-color: transparent; box-shadow: none; }
+    & .composer-queued-prompt { border-radius: 10px; }
+    /* Pass the radius through the action wrapper without clipping its stop
+       button, the topology connectors or the avatar's status badge. */
+    & .subagent-topology-node-actions, & .subagent-topology-node-header { border-radius: inherit; }
+    & .subagent-topology-node-header:hover:not(:disabled) { background: color-mix(in srgb, var(--cs-action) 8%, transparent); }
+    & .subagent-topology-node-header:disabled { background: transparent; }
+    & :is(.subagent-topology-node.open, .plugins-card.active) {
+      box-shadow: var(--gel-quiet), 0 0 0 2px color-mix(in srgb, var(--cs-action) 36%, transparent);
+    }
+    & .plugins-card-hit:focus-visible { border-radius: inherit; }
+    & :is(.plugins-card:not(.active), .plugin-launcher-tile, .service-chooser-tile):hover { box-shadow: var(--gel-cast); background-color: var(--gel-base); }
+    & :is(.settings-row, .asktool-option, .import-option, .extension-prompt-option, .project-create-dialog-source-option) {
+      background: var(--gel-lens), var(--gel-glass);
+      box-shadow: inset 0 1px var(--gel-light), inset 0 -1px var(--gel-edge);
+      border-radius: var(--gel-control-radius);
+    }
+    & .settings-panel > .settings-row { background: transparent; box-shadow: none; }
+    & :is(.settings-row, .asktool-option, .import-option):focus-within { background-color: var(--gel-base); }
+    & :is(.composer-thinking-rail, .tool-row-content:not(.is-error)) { background: var(--gel-well), var(--cs-inset); box-shadow: var(--gel-inset); }
+    & .composer-thinking-thumb { background: var(--gel-lens), var(--gel-base); box-shadow: var(--gel-rim), var(--gel-cast); }
+    & .composer-toolbar {
+      background-image: radial-gradient(ellipse 32% 90% at 4% 126%, var(--gel-mist), transparent),
+        radial-gradient(ellipse 40% 65% at 98% 118%, var(--gel-halo), transparent);
+      border-radius: 0 0 var(--ds-composer-radius) var(--ds-composer-radius);
+    }
+    & .composer-shell {
+      background: var(--gel-cushion), color-mix(in srgb, var(--cs-editor) 96%, var(--gel-honey));
+      background-size: 116% 100%, 100% 100%, 128% 100%, 100% 100%;
+      background-position: 20% 0, 0 0, 70% 0, 0 0;
+      @media (prefers-reduced-motion: no-preference) {
+        transition: background-position 520ms cubic-bezier(.2,.85,.28,1), box-shadow 230ms ease;
+        &:hover { background-position: 40% 0, 0 0, 52% 0, 0 0; }
+        &:focus-within { background-position: 76% 0, 0 0, 18% 0, 0 0; }
+      }
+      box-shadow: var(--ds-shadow-composer);
+      border-radius: var(--ds-composer-radius);
+    }
+    & .composer-shell:focus-within {
+      box-shadow: var(--gel-rounded), 0 0 0 1.5px var(--cs-action), 0 0 0 5px var(--gel-mist);
+    }
+    & :is(.field-input, .field-select, .field-textarea, .message-edit-input, .composer-model-search, .settings-search-wrap,
+      .plugins-search-wrap, .plugin-launcher-input, .asktool-custom-input, .search-input, .settings-font-search, .settings-language-search,
+      .settings-theme-search, .projects-search, .agent-capability-search, .home-project-switcher-search, .provider-model-search,
+      .provider-service-search, .scope-popover-search, .model-default-search, .ct-title-input, .mcpm-search, .sklm-search):not([aria-invalid="true"]) {
+      border-radius: var(--gel-control-radius);
+      background: var(--gel-well), var(--cs-editor);
+      box-shadow: var(--gel-inset);
+      &:focus-within { box-shadow: var(--gel-inset), 0 0 0 1px var(--cs-action), 0 0 0 4px var(--gel-mist); }
+      @media (prefers-reduced-motion: no-preference) { transition: box-shadow var(--cs-ease), border-color var(--cs-ease); }
+    }
+    & :is(.context-menu, .sidebar-row-menu, .sidebar-floating-menu, .sidebar-submenu, .sidebar-section-menu, .sidebar-sort-menu,
+      .sidebar-session-hover-card, .home-project-switcher-menu, .composer-model-menu, .composer-mode-menu, .composer-permission-menu,
+      .composer-model-thinking-menu, .composer-autocomplete, .settings-theme-menu, .settings-menu-select-menu, .settings-language-menu,
+      .settings-font-menu, .turn-usage-popover, .context-inspector-popover, .plugins-menu, .plugins-header-menu, .plugin-launcher-surface,
+      .session-rename-dialog, .session-context-dialog, .dialog, .plugins-modal, .p-dialog, .toast, .chat-error-notice, .notification-popover,
+      .ct-project-menu, .pi-action-overflow-panel, .minimap-popover, .plan-approval-approve-menu, .plan-approval-menu, .run-activity-error-popover,
+      .search-dialog, .release-notes-dialog, .provider-dialog, .lifecycle-confirmation-dialog, .settings-dialog, .settings-remote-host-add-dialog,
+      .agent-capability-menu, .extension-prompt-dialog, .lan-dialog, .app-announcement-dialog, .projects-menu, .project-delete-dialog,
+      .project-create-dialog, .remote-folder-dialog, .project-menu, .provider-model-multi-menu, .project-instructions-dialog, .project-memory-dialog,
+      .provider-model-menu, .oauth-dialog, .provider-setup-dialog, .provider-service-menu, .provider-advanced-dialog, .vendor-account-dialog,
+      .model-default-menu, .plugins-settings-modal, .plugins-install-modal, .scope-compact-menu, .scope-popover) {
+      background: var(--gel-sheet), radial-gradient(ellipse 100% 90px at 0 0, var(--gel-mist), transparent), color-mix(in srgb, var(--cs-raised) 97%, transparent);
+      border-radius: var(--gel-card-radius);
+      box-shadow: var(--gel-rim), var(--cs-shadow-menu), 0 15px 30px -20px var(--gel-mist);
+    }
+    & :is(.context-menu-item, .composer-menu-entry, .composer-plus-item, .composer-model-option, .composer-ac-item, .home-project-switcher-item,
+      .settings-menu-select-option, .settings-theme-option, .settings-language-option, .settings-font-item, .sidebar-menu-item, .plugin-launcher-item,
+      .provider-model-option, .provider-service-option, .model-default-option, .scope-option, .scope-compact-option, .asktool-option, .import-option,
+      .extension-prompt-option, .project-create-dialog-source-option, .ct-icon-btn, .ct-project-trigger, .session-context-toggle, .sidebar-session-group-add,
+      .thread-item-more, .tool-row-copy, .tool-row-head-copy):not(.danger, .destructive, :disabled, [aria-disabled="true"]) {
+      &:is(:hover, .selected, .active, .kb-active, [aria-selected="true"], [aria-expanded="true"], :focus-visible) {
+        background: var(--gel-wash); background-color: var(--cs-selected); border-radius: 8px; box-shadow: var(--gel-quiet);
+      }
+      &:active { box-shadow: var(--gel-press); }
+    }
+
+    /* Keep destructive buttons and system window controls in their own colours. */
+    & :is(.btn, .settings-menu-select-trigger, .settings-language-trigger, .settings-theme-trigger, .settings-font-trigger,
+      .provider-service-trigger, .model-default-trigger, .scope-compact-trigger, .jump-latest-btn):not(.danger, .destructive,
+      .stop-btn, .send-btn, .btn-primary, .primary, .btn-ghost, [aria-invalid="true"], .window-control-btn) {
+      background: var(--gel-lens), var(--gel-base);
+      border-color: transparent;
+      border-radius: var(--gel-control-radius);
+      box-shadow: var(--gel-quiet), 0 0 0 1px var(--cs-line-soft);
+      color: var(--cs-ink);
+      &:is(.active, [aria-pressed="true"], [aria-expanded="true"]) { background-color: var(--gel-strong); box-shadow: var(--gel-rim); }
+    }
+    & :is(.icon-btn, .title-nav-btn, .ct-back, .sidebar-toolbar-button, .work-panel-new-tab, .plugins-icon-btn, .code-copy-btn,
+      .csw-process-toggle, .copy-btn, .settings-icon-button, .composer-model-thinking-chip, .mode-chip, .composer-mode-chip,
+      .context-inspector-trigger):not(.send-btn, .stop-btn, .danger, .destructive, .window-control-btn) {
+      border-color: transparent;
+      border-radius: 8px;
+      &:is(:hover, .active, [aria-expanded="true"], [aria-pressed="true"]):not(:disabled) { background: var(--cs-hover); }
+    }
+    & .composer-toolbar :is(.composer-model-thinking-chip, .mode-chip, .icon-btn):not(:disabled, [aria-disabled="true"], .send-btn, .stop-btn, .danger, .destructive) {
+      color: var(--cs-ink) !important;
+      &:hover:not(:disabled) { background: var(--cs-hover) !important; }
+    }
+    & .sidebar-primary-item[data-nav="new-task"] > svg { color: var(--cs-accent-label); }
+    & :is(.composer-shell .send-btn, .btn.primary, .btn-primary, .settings-toggle.on):not(:disabled, [aria-disabled="true"], .danger, .destructive, .stop-btn) {
+      background: var(--gel-capsule), var(--gel-solid);
+      box-shadow: var(--gel-plump);
+      border-color: transparent;
+      color: var(--cs-jelly-ink);
+      border-radius: 999px;
+    }
+    & .composer-shell .send-btn:is(:disabled, [aria-disabled="true"]) {
+      background: var(--gel-lens), var(--cs-inset); color: var(--ds-send-disabled-fg); box-shadow: var(--gel-rim); border-radius: 999px;
+    }
+    & .settings-toggle:not(.on) { background: var(--gel-well), var(--cs-line-strong); box-shadow: var(--gel-inset); }
+    & .settings-toggle .settings-toggle-thumb { background: var(--gel-pearl); box-shadow: var(--gel-pearl-shadow); }
+    & .ds-checkbox {
+      background: var(--gel-well), var(--cs-editor); box-shadow: var(--gel-inset); border-radius: 5px;
+      &:is(:checked, :indeterminate) { background: var(--gel-capsule), var(--cs-action); box-shadow: var(--gel-rim); }
+    }
+    & :is(.composer-shell .stop-btn, .settings-toggle.on:disabled) { background-image: var(--gel-lens); box-shadow: var(--gel-rim); border-radius: 999px; }
+    /* PI already scales these on press. Keep one deformation and preserve
+       positioning transforms on floating actions, sliders and draggable tabs. */
+    & :is(.btn, .icon-btn, .title-nav-btn, .copy-btn, .sidebar-toolbar-button, .send-btn, .stop-btn):active:not(:disabled) { transform: none; }
+    & :is(.btn, .btn-primary, .send-btn, .stop-btn, .settings-toggle, .settings-theme-trigger, .settings-language-trigger,
+      .settings-font-trigger, .settings-menu-select-trigger, .provider-service-trigger, .model-default-trigger,
+      .scope-compact-trigger):not(:disabled, [aria-disabled="true"], .danger, .destructive, .window-control-btn) {
+      &:hover { box-shadow: var(--gel-rim), 0 3px 4px var(--gel-faint), 0 8px 14px -6px var(--gel-mist); }
+      &:active { box-shadow: var(--gel-press); }
+      @media (prefers-reduced-motion: no-preference) {
+        transition: scale var(--gel-spring), translate var(--gel-spring), box-shadow 150ms ease, background-color var(--cs-ease);
+        &:hover { translate: 0 -1px; }
+        &:active { translate: 0 1px; scale: .985 .955; transition-duration: 85ms; transition-timing-function: ease-out; }
+      }
+      @media (prefers-reduced-motion: reduce) { transition: none; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      & :is(.composer-shell .send-btn, .btn.primary, .btn-primary):not(:disabled, [aria-disabled="true"], .danger, .destructive, .stop-btn) {
+        transition: scale var(--gel-rebound), translate var(--gel-rebound), box-shadow 160ms ease, background-position 300ms ease;
+        background-size: 120% 100%, 100% 100%, 114% 100%, 100% 100%;
+        background-position: 48% 0, 0 0, 36% 0, 0 0;
+        &:hover { background-position: 0 0, 0 0, 90% 0, 0 0; translate: 0 -1px; }
+        &:active {
+          scale: 1.018 .92; translate: 0 1px; box-shadow: var(--gel-press);
+          background-position: 86% 0, 0 0, 0 0, 0 0;
+          transition-duration: 75ms; transition-timing-function: ease-out;
+        }
+        &.send-btn:active { scale: 1.055 .87; }
+      }
+      & .settings-toggle-thumb { transition: transform var(--gel-spring); }
+      & :is(.settings-nav-item, .thread-item, .sidebar-session-group-header, .work-panel-tab, .dock-tab, .review-tab, .asktool-option, .tool-row) {
+        transition: box-shadow var(--cs-ease), background-color var(--cs-ease), color var(--cs-ease);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      & .settings-toggle-thumb { transition: none; }
+      & .plugins-card:hover { transform: none; }
+    }
+    @media (prefers-contrast: more) {
+      --gel-edge: var(--cs-line-strong);
+      --gel-glass: var(--cs-raised);
+    }
+  }
+}

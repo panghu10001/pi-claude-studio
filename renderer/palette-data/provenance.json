@@ -1,0 +1,16 @@
+{
+  "upstream": "dsh-claude-style",
+  "license": "MIT",
+  "sha256": {
+    "packages/client/src/theme/tokens.json": "f0eea22b64ea1aa82ee04c1a2dde63cf271ea16895de497d85d87d22740b54fc",
+    "packages/client/src/shared/contrast.ts": "bbec483f325650a97221686c0ad631ecfd91c1f6c116dffa96c30e3670e78b64",
+    "packages/client/src/shared/oklch.ts": "cc332bcb600e7df087744a33f80e30ae710d236ad1de4818935409f393e2530a",
+    "packages/client/src/shared/palette-colours.ts": "4a53874ea6e84e8f900c0c61f670265c0a12e930dfb4c78eba4e29974925c46a",
+    "scripts/build/theme-tokens.mjs": "61e419ed635d206c63947b06952be359dedde0891371343f46c165a227fca9e6",
+    "LICENSE": "80e435b255bb3223226bab79f67a7f421eacf5452acb69621622e6241083b223"
+  },
+  "culori": {
+    "version": "4.0.2",
+    "sha256": "09dc0be3088b19c120af9e7cad015236268b6b5e2a0f2a8d23ffed7b0d57326c"
+  }
+}

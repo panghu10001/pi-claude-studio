@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "local.claude-studio",
+  "name": "Claude Studio · 主题与桌宠",
+  "version": "1.4.10",
+  "description": "受 Claude 启发的非官方明暗主题，提供阅读工作台、原创小蟹桌宠、会话导航与用量统计。",
+  "author": "Claude Studio Contributors",
+  "license": "MIT",
+  "main": "main.js",
+  "renderer": "renderer/studio.mjs",
+  "rendererCallMethods": [
+    "studio.setTheme",
+    "studio.getActiveSession",
+    "studio.getSessionUsage"
+  ],
+  "permissions": [
+    "ui.theme",
+    "renderer.extension",
+    "session.read",
+    "usage.read"
+  ],
+  "categories": [
+    "themes",
+    "productivity"
+  ],
+  "engines": {
+    "piDesktop": ">=0.23.0"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "id": "claude-light",
+        "label": "Claude Jelly · 浅色",
+        "path": "themes/claude-light.css",
+        "base": "light"
+      },
+      {
+        "id": "claude-dark",
+        "label": "Claude Jelly · 深色",
+        "path": "themes/claude-dark.css",
+        "base": "dark"
+      }
+    ]
+  },
+  "safetyNotes": "Renderer 使用白名单主进程调用只读取当前活动会话身份及 usage.read 授权的已完成用量回合，按会话 ID、回合 ID、游标与时间窗去重汇总；主进程不获取消息正文。渲染层在本机处理当前可见消息和原生用量信息，用于导航、书签、内容统计、文件与链接索引。偏好、书签、用户导入素材等保存在本机。",
+  "i18n": {
+    "en": {
+      "name": "Claude Studio",
+      "description": "Claude-inspired global theme, reading workspace, pixel companion and local session tools."
+    }
+  },
+  "rendererActions": [
+    "plugin.call"
+  ]
+}

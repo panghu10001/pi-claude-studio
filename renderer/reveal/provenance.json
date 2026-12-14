@@ -1,0 +1,23 @@
+{
+  "upstream": "Nwflower/dsh-claude-style",
+  "license": "MIT (reveal algorithms)",
+  "duration": "240ms",
+  "sourceSHA256": {
+    "packages/client/src/constants.ts": "b0240435ec4983ee761f92372d8b7736de9c6f71fcaf74393ec2ff2d4c70b1b0",
+    "packages/client/src/theme/tokens.json": "f0eea22b64ea1aa82ee04c1a2dde63cf271ea16895de497d85d87d22740b54fc",
+    "scripts/build/feature-sheets.mjs": "c012d3919c7c8476a46af8f573414b973ec2e68025499c31e8ca5416fddaaca4",
+    "packages/client/src/features/chat-reveal/reveal-diff.ts": "d6b011a7915d96df2014e95f4721cb15b1b9ba445b0b4cfb791b321b81e973c3",
+    "packages/client/src/features/chat-reveal/reveal-text.ts": "e397bc860a1f4d89b8b5f2d8b35a1b5e6581c58de57ae55f5356d288958d25c0",
+    "packages/client/src/features/chat-reveal/reveal-paint.ts": "5d23ade1a913474e2636c9fc95b4700ebaa78878db2bc2a56202781508a77778",
+    "packages/client/src/features/chat-reveal/reveal-params.ts": "11a61039ff893e6e357ee2c684d79836da4a7ecc417466ad68da62d8ba52fbf3",
+    "packages/client/src/features/chat-reveal/reveal-engine.ts": "bb711dd47b67c417835b3f7dd27f23bf70748a1fa9f33ca6ea7caec4ce2fa83a",
+    "LICENSE": "80e435b255bb3223226bab79f67a7f421eacf5452acb69621622e6241083b223"
+  },
+  "adaptations": [
+    "PI public DOM/session bindings",
+    "owned color/attribute restoration",
+    "stream removal clears paint immediately",
+    "filter unrelated PI class mutations",
+    "Node stripTypeScriptTypes; no algorithm rewrite"
+  ]
+}
