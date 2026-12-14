@@ -51,6 +51,12 @@ try{
  const geometry=await page.evaluate(()=>{const stand=document.querySelector('#actual'),pet=stand.querySelector('.cs-dsh-mascot'),sprite=pet.querySelector('.cs-dsh-mascot-sprite'),hit=pet.querySelector('.cs-dsh-mascot-hit'),r=sprite.getBoundingClientRect(),h=hit.getBoundingClientRect();return{standPosition:getComputedStyle(stand).position,isolation:getComputedStyle(stand).isolation,overflow:getComputedStyle(stand).overflow,stackPointer:getComputedStyle(stand.parentElement).pointerEvents,rect:{x:r.x,y:r.y,width:r.width,height:r.height},within:r.x>=0&&r.y>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,hit:document.elementFromPoint(h.x+10,h.y+10)===hit}});
  check(geometry.standPosition==='relative'&&geometry.isolation==='isolate'&&geometry.stackPointer==='auto','public host CSS position, isolation and pointer boundary loaded');
  check(geometry.within&&geometry.rect.width>0&&geometry.rect.height>0&&geometry.hit,'sprite inside viewport and actual hit target unobscured');
+ const above=async selector=>page.waitForFunction(s=>{
+  const bar=document.querySelector(s).getBoundingClientRect();
+  const hit=document.querySelector('.cs-dsh-mascot-hit').getBoundingClientRect();
+  return Math.abs(bar.top-hit.bottom-4)<1 && hit.right<bar.right && hit.left>bar.left+bar.width/2 && hit.top>=0;
+ },selector,{timeout:3500});
+ await above('#actual');
  await page.evaluate(()=>{
   const shell=document.querySelector('#actual');
   shell.insertAdjacentHTML('beforebegin','<button id="test-task" style="height:38px">Task</button>');
@@ -65,10 +71,20 @@ try{
    return ['#actual','#test-task','.composer-toolbar'].every(s=>{const r=rect(s);return hit.left>=r.right||hit.right<=r.left||hit.top>=r.bottom||hit.bottom<=r.top})&&hit.left>=0&&hit.right<=innerWidth&&hit.bottom<=innerHeight;
   });
   check(clear,`crab hit target clears editor, toolbar and task at ${width}px`);
+  await above('#test-task');
+  await page.locator('#test-task').evaluate(e=>e.style.height='140px');
+  await above('#test-task');
+  await page.locator('#test-task').evaluate(e=>e.insertAdjacentHTML('beforebegin','<button class="plan-approval-bar" id="test-approval">确认计划</button>'));
+  await above('#test-approval');
+  await page.locator('#test-approval').evaluate(e=>e.remove());
+  await page.locator('#test-task').evaluate(e=>e.style.height='38px');
+  await above('#test-task');
+  check(true,`crab tracks top of expanded, stacked and collapsed rows at ${width}px`);
   await page.locator('#test-task').click({position:{x:(await page.locator('#test-task').boundingBox()).width-18,y:28}});
   check(await page.evaluate(()=>{const ok=window.taskClicked;window.taskClicked=false;return ok}),`task right edge clickable at ${width}px`);
  }
  await page.evaluate(()=>document.querySelector('#test-task').remove());
+ await above('#actual');
  await page.setViewportSize({width:1280,height:900});
  const assets=await page.evaluate(async()=>{const result=[];for(const [key,s]of Object.entries(sheets)){for(const kind of ['body','ink']){const image=new Image();image.src=s[kind];await image.decode();if(image.naturalWidth!==s.box[2]*8||image.naturalHeight!==s.box[3]*Math.ceil(s.frames/8))throw Error(key+' '+kind+' sheet size');result.push(key+':'+kind)}}return result});
  check(Object.keys(await page.evaluate(()=>sheets)).length===19&&assets.length===38,'all 19 community sprite sheets and masks decode with exact sheet geometry');

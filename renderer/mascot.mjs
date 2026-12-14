@@ -34,12 +34,10 @@ function mountActiveMascot({readPrefs,onActivate,readCostRate}){
  const sprite=document.createElement('span'),strip=document.createElement('span'),hit=document.createElement('span');sprite.className='cs-dsh-mascot-sprite';strip.className='cs-dsh-mascot-strip';hit.className='cs-dsh-mascot-hit';sprite.setAttribute('aria-hidden','true');sprite.append(strip);element.append(sprite,hit);
  if(onActivate){hit.setAttribute('role','button');hit.tabIndex=0;hit.setAttribute('aria-label','打开 Claude 工作台');hit.title='打开 Claude 工作台';hit.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();if(!event.repeat)onActivate();}},{signal});}
  const style=document.createElement('style');style.textContent=`
- [data-cs-mascot-anchor]{position:relative}.cs-dsh-mascot{position:absolute;left:100%;top:50%;width:104px;height:72px;pointer-events:none;z-index:1;transform-origin:72px 56px;transform:translate(calc(var(--cs-pet-center) - 72px),-56px) scale(var(--cs-pet-scale))}.cs-dsh-mascot[hidden]{display:none!important}
- .cs-dsh-mascot[data-side="left"]{left:0}
- .cs-dsh-mascot[data-side="below"]{left:50%;top:calc(100% + 17px)}
- [data-cs-pet-space]{margin-bottom:34px}
- .cs-dsh-mascot[data-side="left"] .cs-dsh-mascot-cost{left:48px;right:auto}
- .cs-dsh-mascot[data-side="below"] .cs-dsh-mascot-cost{left:72px;right:auto;transform:translateX(-50%)}
+ [data-cs-mascot-anchor]{position:relative}
+ .composer-stack:has(> .composer-shell > .cs-dsh-mascot){padding-top:38px}
+ .cs-dsh-mascot{position:absolute;right:10px;bottom:calc(100% + var(--cs-pet-rise,0px) + 4px);width:104px;height:72px;pointer-events:none;z-index:1;transform-origin:right bottom;transform:scale(.82)}
+ .cs-dsh-mascot[hidden]{display:none!important}
  .cs-dsh-mascot:not(:hover,:focus-within) .cs-dsh-mascot-cost{visibility:hidden}
  .cs-dsh-mascot:is(:hover,:focus-within) .cs-dsh-mascot-cost[hidden]:not(:empty){display:block!important}
  .cs-dsh-mascot-sprite{position:absolute;left:calc(var(--x)*2px);top:calc(var(--y)*2px);width:calc(var(--w)*2px);height:calc(var(--h)*2px);overflow:hidden}
@@ -68,26 +66,16 @@ function mountActiveMascot({readPrefs,onActivate,readCostRate}){
  }
  const controller=createMascotController({readLevel:()=>hostLevel,render:play,playMs:key=>sheets[key].frames*80,allowed:()=>!reduced()&&!document.hidden&&!element.hidden});
  const cost=createMascotCost({element,readRate:readCostRate});
- // Center the actual click target in the free gutter, not above the editor.
- // Keep the sprite's transparent animation canvas out of hit testing.
+ // Stay above the full stack as task, approval and queued prompt rows resize.
  function place(){
   if(!anchor||stopped)return;
-  const box=anchor.getBoundingClientRect();
-  const bounds=anchor.closest('.chat-surface,.main-pane')?.getBoundingClientRect();
-  const right=Math.min(innerWidth,bounds?.right??innerWidth)-box.right;
-  const left=box.left-Math.max(0,bounds?.left??0);
-  const gap=Math.max(left,right);
-  const side=gap<31?'below':right>=left-.5?'right':'left';
-  const scale=side==='below' ? .6 : Math.min(.86,(gap-6)/48);
-  const center=side==='below'?0:(side==='right'?1:-1)*Math.min(36,gap/2);
-  if(element.dataset.side!==side)element.dataset.side=side;
-  element.style.setProperty('--cs-pet-center',center+'px');
-  element.style.setProperty('--cs-pet-scale',String(scale));
-  anchor.toggleAttribute('data-cs-pet-space',side==='below');
+  const stack=anchor.parentElement;
+  const rise=stack?.matches('.composer-stack') ? anchor.getBoundingClientRect().top-stack.getBoundingClientRect().top-parseFloat(getComputedStyle(stack).paddingTop) : 0;
+  element.style.setProperty('--cs-pet-rise',`${Math.max(0,rise)}px`);
  }
  const resize=new ResizeObserver(place);
  function release(){
-  resize.disconnect();anchor?.removeAttribute('data-cs-pet-space');
+  resize.disconnect();
   element.remove();if(marked)anchor?.removeAttribute('data-cs-mascot-anchor');anchor=null;marked=false;animation?.cancel();animation=null;current=null;
  }
  // PI keeps the dock beside .session-panes, outside [data-session-pane].
@@ -130,7 +118,10 @@ function mountActiveMascot({readPrefs,onActivate,readCostRate}){
   const next=findStand(),session=domSessionId(),scope=pane(),moved=next!==anchor;
   if(moved){release();anchor=next;if(anchor){marked=getComputedStyle(anchor).position==='static';if(marked)anchor.setAttribute('data-cs-mascot-anchor','');anchor.append(element);}}
   element.hidden=!anchor;
-  if(anchor){if(moved){resize.observe(anchor);const surface=anchor.closest('.chat-surface,.main-pane');if(surface)resize.observe(surface);}place();}
+  if(anchor){
+   if(moved){resize.observe(anchor);if(anchor.parentElement?.matches('.composer-stack'))resize.observe(anchor.parentElement);}
+   place();
+  }
   cost.sync({scope,stand:anchor,sessionId:session,visible:!!anchor&&!document.hidden});
   if(!anchor||document.hidden){signals.reset();hostLevel=IDLE;lastSession=null;lastPane=null;press=null;controller.pause();animation?.pause();return;}
   const reading=signals.read({scope,stand:anchor,sessionId:session});hostLevel=reading.level;

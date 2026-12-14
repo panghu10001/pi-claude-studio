@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "local.claude-studio",
   "name": "Claude Studio · 主题与桌宠",
-  "version": "1.4.10",
+  "version": "1.4.11",
   "description": "受 Claude 启发的非官方明暗主题，提供阅读工作台、原创小蟹桌宠、会话导航与用量统计。",
   "author": "Claude Studio Contributors",
   "license": "MIT",

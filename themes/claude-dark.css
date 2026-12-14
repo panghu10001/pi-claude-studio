@@ -5,9 +5,6 @@
 :root[data-theme="dark"][data-plugin-theme="plugin:local.claude-studio:claude-dark"] {
   color-scheme: dark;
   --cs-jelly-mode: dark;
-  --cs-paper: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTQ0IDE0NCI+PGZpbHRlciBpZD0ibiIgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KICA8ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjg0IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+CiAgPGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0IiBmaWx0ZXI9InVybCgjbikiIG9wYWNpdHk9Ii4wNDgiLz48L3N2Zz4=");
-  --cs-ribbon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNzYiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgMjc2IDYwMCI+PGcgb3BhY2l0eT0iLjU0Ij48cGF0aCBkPSJNLTEyIDcwQzI5NCAxNDUgMTMgMzI1IC0xMyA0MzhNLTEyIDg0QzI4MiAxNDggMjAgMzMyIC0xMyA0NDhNLTEyIDk4QzI3MCAxNTEgMjcgMzM5IC0xMyA0NThNLTEyIDExMkMyNTggMTU0IDM0IDM0NiAtMTMgNDY4TS0xMiAxMjZDMjQ2IDE1NyA0MSAzNTMgLTEzIDQ3OE0tMTIgMTQwQzIzNCAxNjAgNDggMzYwIC0xMyA0ODhNLTEyIDE1NEMyMjIgMTYzIDU1IDM2NyAtMTMgNDk4TS0xMiAxNjhDMjEwIDE2NiA2MiAzNzQgLTEzIDUwOE0tMTIgMTgyQzE5OCAxNjkgNjkgMzgxIC0xMyA1MThNLTEyIDE5NkMxODYgMTcyIDc2IDM4OCAtMTMgNTI4TS0xMiAyMTBDMTc0IDE3NSA4MyAzOTUgLTEzIDUzOE0tMTIgMjI0QzE2MiAxNzggOTAgNDAyIC0xMyA1NDhNLTEyIDIzOEMxNTAgMTgxIDk3IDQwOSAtMTMgNTU4TS0xMiAyNTJDMTM4IDE4NCAxMDQgNDE2IC0xMyA1NjhNLTEyIDI2NkMxMjYgMTg3IDExMSA0MjMgLTEzIDU3OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz4KICA8cGF0aCBkPSJNLTggMThDMzU0IDIxNSAyNCAzMzYgLTE4IDUyMSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWRhc2hhcnJheT0iMSA3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgogIDxjaXJjbGUgY3g9IjE1MiIgY3k9IjIwNyIgcj0iNCIvPjxjaXJjbGUgY3g9Ijc1IiBjeT0iMzkxIiByPSIyLjgiLz48L3N2Zz4=");
-  --cs-sun: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNzYiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgMjc2IDYwMCI+PGcgb3BhY2l0eT0iLjQ4Ij48cGF0aCBkPSJNMzAwIDQyQzIxNSAxMzAgNDYgNDI0IDMwMSA1NDRNMzAwIDUzQzIwNyAxMzYgNjAgNDE2IDMwMSA1MzBNMzAwIDY0QzE5OSAxNDIgNzQgNDA4IDMwMSA1MTZNMzAwIDc1QzE5MSAxNDggODggNDAwIDMwMSA1MDJNMzAwIDg2QzE4MyAxNTQgMTAyIDM5MiAzMDEgNDg4TTMwMCA5N0MxNzUgMTYwIDExNiAzODQgMzAxIDQ3NE0zMDAgMTA4QzE2NyAxNjYgMTMwIDM3NiAzMDEgNDYwTTMwMCAxMTlDMTU5IDE3MiAxNDQgMzY4IDMwMSA0NDZNMzAwIDEzMEMxNTEgMTc4IDE1OCAzNjAgMzAxIDQzMk0zMDAgMTQxQzE0MyAxODQgMTcyIDM1MiAzMDEgNDE4IiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjEuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPgogIDxwYXRoIGQ9Ik0yNzkgMTFDMTc4IDgyIDk5IDIzNyAxMDEgMzMzUzE4MyA1MzggMjk1IDU4MCIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjEgOCIgZmlsbD0ibm9uZSIvPgogIDxjaXJjbGUgY3g9IjEwOCIgY3k9IjI0OCIgcj0iMy41Ii8+PGNpcmNsZSBjeD0iMTc2IiBjeT0iNTA0IiByPSIyLjUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDYgMzcyKSByb3RhdGUoLTExKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjUiPgogICAgPHBhdGggZD0iTS0zMSAtNEwzNCA1TS0xOCAtMjlMMTUgMjlNOSAtMjhMLTEwIDM0TTI4IC0xNUwtMjggMTRNLTI2IC0yMEwyMyAxOE0tNSAtMzJMMyAyN00yMCAtMjRMLTE5IDIyIi8+PC9nPjwvc3ZnPg==");
   --cs-ink: #d97757;
   --cs-success: #8cba92;
   --cs-warning: #d8b267;
@@ -505,10 +502,6 @@
       linear-gradient(158deg, #fff7e92b, transparent 46%, #75391e16 82%, #ffdc9545);
     --gel-plump: inset 0 1px 1px #fff9eede, inset 2px 0 3px #ffffff48, inset -1px -2px 3px #75391b42,
       inset 0 -4px 7px #a958261c, 0 0 0 1px var(--gel-edge), 0 2px 3px var(--gel-faint), 0 7px 14px -6px var(--gel-mist);
-    --gel-rail:
-      radial-gradient(ellipse 110% 38% at 4% -10%, var(--gel-mist), transparent),
-      radial-gradient(ellipse 76% 36% at 110% 96%, var(--gel-halo), transparent),
-      linear-gradient(105deg, var(--gel-frost), transparent 65%);
     --gel-well: radial-gradient(ellipse 63% 8px at 56% 100%, var(--gel-light), transparent),
       linear-gradient(176deg, var(--gel-faint), transparent 48%, var(--gel-frost));
     --gel-inset: inset 0 2px 4px var(--gel-depth), inset 0 -1px 1px var(--gel-light), 0 1px var(--gel-frost);
@@ -516,60 +509,23 @@
       radial-gradient(circle at 35% 28%, #fffefa 22%, #f4e8db 74%, #fffbf2);
     --gel-pearl-shadow: inset 0 1px 1px #fff, inset -1px -1px 2px #683c2233, 0 1px 3px #2a160936;
     --ds-raised-shadow: var(--gel-rim), var(--gel-cast);
-    --ds-bg-sidebar-image: var(--gel-rail);
-    --ds-sidebar-glass-tint: var(--gel-base);
-    --ds-sidebar-glass-sheen-top: var(--gel-light);
-    --ds-sidebar-glass-sheen-bottom: var(--gel-mist);
+    --ds-bg-sidebar-image: none;
+    --ds-sidebar-glass-tint: var(--cs-sidebar);
+    --ds-sidebar-glass-sheen-top: transparent;
+    --ds-sidebar-glass-sheen-bottom: transparent;
     --ds-composer-radius: 22px;
     --ds-composer-radius-lg: 22px;
     --ds-shadow-composer: var(--gel-rounded);
     --ds-shadow-model-menu: var(--gel-rim), var(--gel-float);
     --ds-shadow-dialog: var(--gel-rim), var(--cs-shadow-dialog);
 
-    /* A continuous coloured bath with refracted light at the window edges. */
-    & :is(.app-shell, .main-pane, .settings-shell, .settings-shell-full, .plugins-page, .route-page, .route-surface) {
-      background:
-        radial-gradient(ellipse 49% 54% at -15% -8%, var(--gel-mist), transparent),
-        radial-gradient(ellipse 38% 55% at 108% 12%, var(--gel-halo), transparent),
-        radial-gradient(ellipse 66% 47% at 96% 114%, var(--gel-opal), transparent),
-        radial-gradient(ellipse 46% 36% at 2% 109%, var(--gel-halo), transparent), var(--cs-canvas);
+    /* Solid reading surfaces keep the accent on text and controls. */
+    & :is(.app-shell, .main-pane, .chat-surface, .settings-shell, .settings-shell-full, .plugins-page, .route-page, .route-surface) {
+      background: var(--cs-canvas);
     }
     & :is(.home-main-content, .sidebar-surface .sidebar-header, .work-panel-content, .settings-content) { background: transparent; }
-    /* Keep linework outside the reading column, between the title and dock. */
-    & .chat-surface {
-      --cs-print-ink: color-mix(in srgb, var(--cs-brand) 78%, #ad6640);
-      --cs-print-gap: calc(50% - var(--cs-chat-width) / 2);
-      --cs-print-width: clamp(0px, min(var(--cs-print-gap), 5 * (var(--cs-print-gap) - 40px)), 320px);
-      background:
-        radial-gradient(ellipse 46% 55% at -8% 45%, color-mix(in srgb, var(--cs-jelly) 22%, transparent), transparent),
-        radial-gradient(ellipse 40% 49% at 103% 61%, color-mix(in srgb, var(--gel-honey) 19%, transparent), transparent),
-        radial-gradient(ellipse 63% 31% at 49% 107%, var(--gel-halo), transparent),
-        radial-gradient(ellipse 54% 39% at 44% -12%, var(--gel-frost), transparent);
-      & > :is(.session-panes, .home-main-content) { background-image: var(--cs-paper); }
-      &::before, &::after {
-        content: ''; position: absolute; pointer-events: none;
-        inset-block: calc(var(--ds-toolbar-height, 48px) + 12px) calc(var(--composer-dock-height, 168px) + 12px);
-        width: var(--cs-print-width);
-        background: var(--cs-print-ink);
-        opacity: .38;
-        mask: var(--cs-ribbon) left 43% / contain no-repeat;
-        left: 0;
-      }
-      &::after { left: auto; right: 0; mask: var(--cs-sun) right 62% / contain no-repeat; }
-      &:has(.home-main-content)::before, &:has(.home-main-content)::after { bottom: 48px; }
-    }
-    &[data-theme="dark"] .chat-surface {
-      --cs-print-ink: color-mix(in srgb, var(--cs-jelly) 80%, #f4c6a5);
-      &::before, &::after { opacity: .29; }
-    }
-    @media (prefers-contrast: more), (max-height: 480px) {
-      & .chat-surface::before, & .chat-surface::after { content: none; }
-    }
-    @media (prefers-contrast: more) {
-      & .chat-surface, & .chat-surface > :is(.session-panes, .home-main-content) { background-image: none; }
-    }
     & :is(.sidebar-surface, .sidebar-rail, .settings-nav, .work-panel, .context-panel, .review-panel) {
-      background: var(--gel-rail), color-mix(in srgb, var(--cs-sidebar) 84%, transparent);
+      background: var(--cs-sidebar);
       border-color: var(--gel-edge);
       box-shadow: inset -1px 0 var(--gel-frost);
     }

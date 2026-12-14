@@ -68,10 +68,6 @@
       linear-gradient(158deg, #fff7e92b, transparent 46%, #75391e16 82%, #ffdc9545);
     --gel-plump: inset 0 1px 1px #fff9eede, inset 2px 0 3px #ffffff48, inset -1px -2px 3px #75391b42,
       inset 0 -4px 7px #a958261c, 0 0 0 1px var(--gel-edge), 0 2px 3px var(--gel-faint), 0 7px 14px -6px var(--gel-mist);
-    --gel-rail:
-      radial-gradient(ellipse 110% 38% at 4% -10%, var(--gel-mist), transparent),
-      radial-gradient(ellipse 76% 36% at 110% 96%, var(--gel-halo), transparent),
-      linear-gradient(105deg, var(--gel-frost), transparent 65%);
     --gel-well: radial-gradient(ellipse 63% 8px at 56% 100%, var(--gel-light), transparent),
       linear-gradient(176deg, var(--gel-faint), transparent 48%, var(--gel-frost));
     --gel-inset: inset 0 2px 4px var(--gel-depth), inset 0 -1px 1px var(--gel-light), 0 1px var(--gel-frost);
@@ -79,60 +75,23 @@
       radial-gradient(circle at 35% 28%, #fffefa 22%, #f4e8db 74%, #fffbf2);
     --gel-pearl-shadow: inset 0 1px 1px #fff, inset -1px -1px 2px #683c2233, 0 1px 3px #2a160936;
     --ds-raised-shadow: var(--gel-rim), var(--gel-cast);
-    --ds-bg-sidebar-image: var(--gel-rail);
-    --ds-sidebar-glass-tint: var(--gel-base);
-    --ds-sidebar-glass-sheen-top: var(--gel-light);
-    --ds-sidebar-glass-sheen-bottom: var(--gel-mist);
+    --ds-bg-sidebar-image: none;
+    --ds-sidebar-glass-tint: var(--cs-sidebar);
+    --ds-sidebar-glass-sheen-top: transparent;
+    --ds-sidebar-glass-sheen-bottom: transparent;
     --ds-composer-radius: 22px;
     --ds-composer-radius-lg: 22px;
     --ds-shadow-composer: var(--gel-rounded);
     --ds-shadow-model-menu: var(--gel-rim), var(--gel-float);
     --ds-shadow-dialog: var(--gel-rim), var(--cs-shadow-dialog);
 
-    /* A continuous coloured bath with refracted light at the window edges. */
-    & :is(.app-shell, .main-pane, .settings-shell, .settings-shell-full, .plugins-page, .route-page, .route-surface) {
-      background:
-        radial-gradient(ellipse 49% 54% at -15% -8%, var(--gel-mist), transparent),
-        radial-gradient(ellipse 38% 55% at 108% 12%, var(--gel-halo), transparent),
-        radial-gradient(ellipse 66% 47% at 96% 114%, var(--gel-opal), transparent),
-        radial-gradient(ellipse 46% 36% at 2% 109%, var(--gel-halo), transparent), var(--cs-canvas);
+    /* Solid reading surfaces keep the accent on text and controls. */
+    & :is(.app-shell, .main-pane, .chat-surface, .settings-shell, .settings-shell-full, .plugins-page, .route-page, .route-surface) {
+      background: var(--cs-canvas);
     }
     & :is(.home-main-content, .sidebar-surface .sidebar-header, .work-panel-content, .settings-content) { background: transparent; }
-    /* Keep linework outside the reading column, between the title and dock. */
-    & .chat-surface {
-      --cs-print-ink: color-mix(in srgb, var(--cs-brand) 78%, #ad6640);
-      --cs-print-gap: calc(50% - var(--cs-chat-width) / 2);
-      --cs-print-width: clamp(0px, min(var(--cs-print-gap), 5 * (var(--cs-print-gap) - 40px)), 320px);
-      background:
-        radial-gradient(ellipse 46% 55% at -8% 45%, color-mix(in srgb, var(--cs-jelly) 22%, transparent), transparent),
-        radial-gradient(ellipse 40% 49% at 103% 61%, color-mix(in srgb, var(--gel-honey) 19%, transparent), transparent),
-        radial-gradient(ellipse 63% 31% at 49% 107%, var(--gel-halo), transparent),
-        radial-gradient(ellipse 54% 39% at 44% -12%, var(--gel-frost), transparent);
-      & > :is(.session-panes, .home-main-content) { background-image: var(--cs-paper); }
-      &::before, &::after {
-        content: ''; position: absolute; pointer-events: none;
-        inset-block: calc(var(--ds-toolbar-height, 48px) + 12px) calc(var(--composer-dock-height, 168px) + 12px);
-        width: var(--cs-print-width);
-        background: var(--cs-print-ink);
-        opacity: .38;
-        mask: var(--cs-ribbon) left 43% / contain no-repeat;
-        left: 0;
-      }
-      &::after { left: auto; right: 0; mask: var(--cs-sun) right 62% / contain no-repeat; }
-      &:has(.home-main-content)::before, &:has(.home-main-content)::after { bottom: 48px; }
-    }
-    &[data-theme="dark"] .chat-surface {
-      --cs-print-ink: color-mix(in srgb, var(--cs-jelly) 80%, #f4c6a5);
-      &::before, &::after { opacity: .29; }
-    }
-    @media (prefers-contrast: more), (max-height: 480px) {
-      & .chat-surface::before, & .chat-surface::after { content: none; }
-    }
-    @media (prefers-contrast: more) {
-      & .chat-surface, & .chat-surface > :is(.session-panes, .home-main-content) { background-image: none; }
-    }
     & :is(.sidebar-surface, .sidebar-rail, .settings-nav, .work-panel, .context-panel, .review-panel) {
-      background: var(--gel-rail), color-mix(in srgb, var(--cs-sidebar) 84%, transparent);
+      background: var(--cs-sidebar);
       border-color: var(--gel-edge);
       box-shadow: inset -1px 0 var(--gel-frost);
     }

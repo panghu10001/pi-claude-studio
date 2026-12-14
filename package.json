@@ -1,6 +1,6 @@
 {
   "name": "pi-claude-studio-theme",
-  "version": "1.4.10",
+  "version": "1.4.11",
   "private": true,
   "description": "Claude-inspired global theme, reading workspace, pixel companion and local session tools for PI-Desktop",
   "type": "commonjs",

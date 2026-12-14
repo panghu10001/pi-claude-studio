@@ -49,9 +49,9 @@ const fixture=`<!doctype html><html lang="zh-CN" data-platform="win32"><meta cha
 <button class="asktool-option selected"></button><button class="settings-font-item kb-active"></button><div class="review-toolbar"></div>
 <button class="settings-menu-select-option" disabled></button><div class="plan-approval-bar"></div></div></body></html>`;
 const browser=await chromium.launch({executablePath:process.env.BROWSER_EXE || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',headless:true});
-const surfaces=['.main-pane','.sidebar-surface','.message-row.user .message-bubble','.composer-shell','.send-btn','.work-panel',
+const surfaces=['.message-row.user .message-bubble','.composer-shell','.send-btn',
   '.settings-panel','.context-menu','.composer-model-menu','.plugins-modal','.plugins-card','.btn-primary','.settings-toggle.on',
-  '.settings-toggle-thumb','.ds-checkbox','.settings-nav','.notification-popover','.provider-dialog','.search-dialog','.plan-approval-bar'];
+  '.settings-toggle-thumb','.ds-checkbox','.notification-popover','.provider-dialog','.search-dialog','.plan-approval-bar'];
 const quiet=['.main-titlebar','.sidebar-primary-item','.thread-item.active','.message-row.assistant .message-col','.code-block',
   '.composer-model-thinking-chip','.work-panel-header','.work-panel-tab','.tool-row','.settings-row','.settings-nav-item.active',
   '.conversation-topbar','.ct-actions','.asktool-option.selected','.settings-font-item.kb-active','.review-toolbar'];
@@ -136,28 +136,21 @@ try {
         const offset=Math.max(...['prose-chat','composer-shell','composer-input','todo-dock'].map(s=>Math.abs(center(s)-center('chat-surface'))));
         const overflow=['thread-scroll','composer-shell','composer-toolbar'].map(s=>find(s).scrollWidth-find(s).clientWidth);
         const edges=['composer-shell','todo-dock'].flatMap(s=>['left','right'].map(k=>rect(s)[k]-rect('prose-chat')[k]));
-        const prints=['::before','::after'].map(p=>getComputedStyle(chat,p));
-        const gap=rect('prose-chat').left-rect('chat-surface').left;
-        for(const p of prints){
-          const size=p.content==='none'?0:parseFloat(p.width);
-          if(size>gap-20 || ((chat.clientWidth>reading+80 && innerHeight>480)!==(size>0))) throw Error(`print ${size}, gutter ${gap}, chat ${chat.clientWidth}`);
-          if(size && (!p.maskImage.startsWith('url(') || p.pointerEvents!=='none' || parseFloat(p.bottom)<rect('composer-dock').height)) throw Error('invalid print bounds');
-        }
+        const canvas=getComputedStyle(chat);
+        const art=['app-shell','main-pane','chat-surface','session-panes','sidebar-surface','work-panel','settings-nav']
+          .some(name=>getComputedStyle(find(name)).backgroundImage!=='none') ||
+          ['::before','::after'].some(p=>getComputedStyle(chat,p).maskImage!=='none');
         return {offset,edges,overflow,chat:chat.clientWidth,drift:Math.abs(top-rect('composer-shell').top),
-          scrolled:scroll.scrollTop,art:getComputedStyle(chat).backgroundImage.includes('url(')};
+          scrolled:scroll.scrollTop,art,color:canvas.backgroundColor};
       },{panel,bar,reading});
       maxOffset=Math.max(maxOffset,metrics.offset);
       maxEdge=Math.max(maxEdge,...metrics.edges.map(Math.abs));
       assert.ok(metrics.chat>0 && metrics.offset<=.5 && maxEdge<=.5 && Math.max(...metrics.overflow)<=1 && metrics.drift<=.5 && !metrics.art,`${mode} ${width} panel=${panel} ${JSON.stringify(metrics)}`);
+      assert.equal(metrics.color,mode==='dark'?'rgb(32, 31, 29)':'rgb(250, 249, 245)');
       if(height===400) assert.ok(metrics.scrolled>0);
       if(width===1600) {
         await page.evaluate(()=>document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))));
-        const capture=name=>page.screenshot({animations:'disabled',path:path.join(scratch,`${name}-${mode}.png`)});
-        await capture('baseline');
-        await capture('aligned');
-        const hide=await page.addStyleTag({content:'.chat-surface::before,.chat-surface::after {visibility:hidden !important}'});
-        await capture('plain');
-        await hide.evaluate(s=>s.remove());
+        await page.screenshot({animations:'disabled',path:path.join(scratch,`aligned-${mode}.png`)});
       }
     }
     await page.locator('.thread-scroll').evaluate(el=>el.scrollTop=0);
@@ -165,7 +158,7 @@ try {
     for (const selector of surfaces) {
       const {image,shadow}=await style(selector);
       assert.ok((image.match(/radial-gradient/g)||[]).length>=2,`${mode} ${selector}: ${image}`);
-      if(selector!=='.main-pane') assert.match(shadow,/inset/,`${mode} ${selector}: ${shadow}`);
+      assert.match(shadow,/inset/,`${mode} ${selector}: ${shadow}`);
     }
     for (const selector of quiet) {
       const {image,shadow}=await style(selector);
@@ -174,7 +167,8 @@ try {
     }
     assert.equal(await page.locator('.assistant .message-col').first().evaluate(el=>getComputedStyle(el,'::before').content),'none');
     assert.match((await style('.field-input')).shadow,/inset/);
-    for (const selector of ['.chat-surface','.composer-toolbar']) assert.match((await style(selector)).image,/radial-gradient/);
+    assert.equal((await style('.chat-surface')).image,'none');
+    assert.match((await style('.composer-toolbar')).image,/radial-gradient/);
     for (const selector of ['.danger','.settings-menu-select-option:disabled']) assert.doesNotMatch((await style(selector)).image,/radial-gradient/);
     for (const selector of ['.composer-left .icon-btn','.mode-chip']) {
       assert.equal((await style(selector)).color,(await style('.prose-chat')).color,`${mode} ${selector} ink`);
