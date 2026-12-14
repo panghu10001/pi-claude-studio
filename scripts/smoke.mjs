@@ -14,6 +14,14 @@ const manifest = JSON.parse(read('manifest.json'));
 
 assert.equal(manifest.id, 'local.claude-studio');
 assert.equal(manifest.version, JSON.parse(read('package.json')).version);
+for (const locale of ['zh-CN','en']) {
+  for (const field of ['name','description','safetyNotes']) {
+    const text = manifest.i18n?.[locale]?.[field];
+    assert.ok(typeof text === 'string' && text.trim(), `Missing ${locale}.${field}`);
+    assert.doesNotMatch(text, /[\x00-\x1f\x7f\u200b-\u200f\ufeff]|\\[nrt"]|<\/?[A-Za-z][^>]*>|&(?:\w+|#\d+);/);
+    if (locale === 'zh-CN') assert.equal(text, manifest[field]);
+  }
+}
 assert.equal(manifest.renderer, 'renderer/studio.mjs');
 assert.deepEqual(manifest.rendererActions, ['plugin.call']);
 assert.deepEqual(manifest.rendererCallMethods, ['studio.setTheme', 'studio.getActiveSession', 'studio.getSessionUsage']);

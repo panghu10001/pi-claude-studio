@@ -56,9 +56,17 @@ const manifest = {
   permissions: ['ui.theme', 'renderer.extension', 'session.read', 'usage.read'], categories: ['themes', 'productivity'],
   engines: { piDesktop: '>=0.23.0' }, activationEvents: ['onStartup'],
   contributes: { themes },
-  safetyNotes: 'Renderer 使用白名单主进程调用只读取当前活动会话身份及 usage.read 授权的已完成用量回合，按会话 ID、回合 ID、游标与时间窗去重汇总；主进程不获取消息正文。渲染层在本机处理当前可见消息和原生用量信息，用于导航、书签、内容统计、文件与链接索引。偏好、书签、用户导入素材等保存在本机。',
-  i18n: { en: { name: 'Claude Studio', description: 'Unofficial PI-Desktop theme with Clawd, Anthropic fonts and a reading workspace. See NOTICE.md for third-party assets.' } }
+  safetyNotes: '渲染扩展在本机处理已加载的消息，用于导航、书签、统计和文件链接索引。主进程仅查询当前会话标识与已完成回合的用量，不读取消息正文。偏好、书签摘录、片段和导入媒体保存在本机。',
+  i18n: {
+    en: {
+      name: 'Claude Studio · Themes and Companion',
+      description: 'Unofficial light and dark themes with Clawd, Anthropic fonts, a reading workspace and session statistics. See NOTICE.md for third-party assets.',
+      safetyNotes: 'The renderer processes loaded messages locally for navigation, bookmarks, statistics and file and link indexing. The main process queries only the active session ID and usage for completed turns. It does not read message bodies. Preferences, bookmark excerpts, snippets and imported media stay on this device.'
+    }
+  }
 };
+const {name,description,safetyNotes}=manifest;
+manifest.i18n['zh-CN']={name,description,safetyNotes};
 // The renderer's allowed bridge actions are declared in src/renderer-actions.json.
 const actionsPath = path.join(root, 'src/renderer-actions.json');
 if (fs.existsSync(actionsPath)) manifest.rendererActions = JSON.parse(fs.readFileSync(actionsPath, 'utf8'));
